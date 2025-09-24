@@ -279,7 +279,7 @@ class _CardManagementScreenState extends State<CardManagementScreen>
 
                   const SizedBox(height: 40),
 
-                  // Cards list with enhanced animations
+                  // Cards list with subtle animations
                   Container(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -319,47 +319,61 @@ class _CardManagementScreenState extends State<CardManagementScreen>
                           ),
                         ),
                         const SizedBox(height: 24),
-                        // Always show sample cards to ensure data visibility
-                        _buildCardItem(
-                          app_card.Card(
-                            id: 'sample_001',
-                            name: 'Premium Credit Card',
-                            type: app_card.CardType.credit,
-                            cardNumber: '4532015112830366',
-                            expiryDate: '12/26',
-                            cvv: '123',
-                            accountId: 'acc_001',
-                            status: app_card.CardStatus.active,
-                            creditLimit: 5000.00,
-                            availableBalance: 3750.25,
-                            cardholderName: 'John Doe',
-                            issuedAt: DateTime.now()
-                                .subtract(const Duration(days: 365)),
+                        // Show cards with subtle fade-in animations
+                        AnimatedOpacity(
+                          opacity: 1.0,
+                          duration: const Duration(milliseconds: 300),
+                          child: _buildCardItem(
+                            app_card.Card(
+                              id: 'sample_001',
+                              name: 'Premium Credit Card',
+                              type: app_card.CardType.credit,
+                              cardNumber: '4532015112830366',
+                              expiryDate: '12/26',
+                              cvv: '123',
+                              accountId: 'acc_001',
+                              status: app_card.CardStatus.active,
+                              creditLimit: 5000.00,
+                              availableBalance: 3750.25,
+                              cardholderName: 'John Doe',
+                              issuedAt: DateTime.now()
+                                  .subtract(const Duration(days: 365)),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 20),
-                        _buildCardItem(
-                          app_card.Card(
-                            id: 'sample_002',
-                            name: 'Gold Debit Card',
-                            type: app_card.CardType.debit,
-                            cardNumber: '5425233430109903',
-                            expiryDate: '08/27',
-                            cvv: '456',
-                            accountId: 'acc_002',
-                            status: app_card.CardStatus.active,
-                            creditLimit: 0,
-                            availableBalance: 5420.50,
-                            cardholderName: 'John Doe',
-                            issuedAt: DateTime.now()
-                                .subtract(const Duration(days: 180)),
+                        AnimatedOpacity(
+                          opacity: 1.0,
+                          duration: const Duration(milliseconds: 500),
+                          child: _buildCardItem(
+                            app_card.Card(
+                              id: 'sample_002',
+                              name: 'Gold Debit Card',
+                              type: app_card.CardType.debit,
+                              cardNumber: '5425233430109903',
+                              expiryDate: '08/27',
+                              cvv: '456',
+                              accountId: 'acc_002',
+                              status: app_card.CardStatus.active,
+                              creditLimit: 0,
+                              availableBalance: 5420.50,
+                              cardholderName: 'John Doe',
+                              issuedAt: DateTime.now()
+                                  .subtract(const Duration(days: 180)),
+                            ),
                           ),
                         ),
-                        // Show real cards if they exist
+                        // Show real cards if they exist with staggered animations
                         if (appState.cards.isNotEmpty) ...[
                           const SizedBox(height: 20),
-                          ...appState.cards.map((card) {
-                            return _buildCardItem(card as app_card.Card);
+                          ...appState.cards.asMap().entries.map((entry) {
+                            int idx = entry.key;
+                            var card = entry.value;
+                            return AnimatedOpacity(
+                              opacity: 1.0,
+                              duration: Duration(milliseconds: 700 + (idx * 100)),
+                              child: _buildCardItem(card as app_card.Card),
+                            );
                           }).toList(),
                         ],
                       ],

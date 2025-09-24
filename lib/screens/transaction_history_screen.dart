@@ -235,7 +235,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
 
               const SizedBox(height: 16),
 
-              // Transaction list - simplified to avoid animation issues
+              // Transaction list with subtle animations
               Expanded(
                 child: Container(
                   decoration: const BoxDecoration(
@@ -258,7 +258,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
                           ),
                         ),
                       ),
-                      // Show transactions or placeholders
+                      // Show transactions or placeholders with subtle entry animations
                       Expanded(
                         child: ListView.builder(
                           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -266,45 +266,49 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen>
                               ? filteredTransactions.length
                               : 15, // Show 15 placeholder items
                           itemBuilder: (context, index) {
-                            if (filteredTransactions.isNotEmpty) {
-                              final transaction = filteredTransactions[index];
-                              return _buildTransactionItem(transaction, index);
-                            } else {
-                              // Show placeholder transactions when no real data
-                              return _buildTransactionItem(
-                                Transaction(
-                                  id: 'placeholder_$index',
-                                  type: index % 3 == 0
-                                      ? TransactionType.credit
-                                      : index % 3 == 1
-                                          ? TransactionType.debit
-                                          : TransactionType.transfer,
-                                  amount: index % 3 == 0
-                                      ? 100.0 + (index * 10)
-                                      : -(50.0 + (index * 5)),
-                                  description: index % 4 == 0
-                                      ? 'Salary Deposit'
-                                      : index % 4 == 1
-                                          ? 'Grocery Shopping'
-                                          : index % 4 == 2
-                                              ? 'Gas Station'
-                                              : 'Online Purchase',
-                                  date: DateTime.now()
-                                      .subtract(Duration(days: index)),
-                                  accountId: 'acc_001',
-                                  category: index % 5 == 0
-                                      ? 'Income'
-                                      : index % 5 == 1
-                                          ? 'Food & Dining'
-                                          : index % 5 == 2
-                                              ? 'Transportation'
-                                              : index % 5 == 3
-                                                  ? 'Shopping'
-                                                  : 'Entertainment',
-                                ),
-                                index,
-                              );
-                            }
+                            // Add subtle fade-in animation for each item
+                            return AnimatedOpacity(
+                              opacity: 1.0,
+                              duration: Duration(milliseconds: 300 + (index * 50)),
+                              child: Container(
+                                margin: const EdgeInsets.only(bottom: 16),
+                                child: filteredTransactions.isNotEmpty
+                                    ? _buildTransactionItem(filteredTransactions[index], index)
+                                    : _buildTransactionItem(
+                                        Transaction(
+                                          id: 'placeholder_$index',
+                                          type: index % 3 == 0
+                                              ? TransactionType.credit
+                                              : index % 3 == 1
+                                                  ? TransactionType.debit
+                                                  : TransactionType.transfer,
+                                          amount: index % 3 == 0
+                                              ? 100.0 + (index * 10)
+                                              : -(50.0 + (index * 5)),
+                                          description: index % 4 == 0
+                                              ? 'Salary Deposit'
+                                              : index % 4 == 1
+                                                  ? 'Grocery Shopping'
+                                                  : index % 4 == 2
+                                                      ? 'Gas Station'
+                                                      : 'Online Purchase',
+                                          date: DateTime.now()
+                                              .subtract(Duration(days: index)),
+                                          accountId: 'acc_001',
+                                          category: index % 5 == 0
+                                              ? 'Income'
+                                              : index % 5 == 1
+                                                  ? 'Food & Dining'
+                                                  : index % 5 == 2
+                                                      ? 'Transportation'
+                                                      : index % 5 == 3
+                                                          ? 'Shopping'
+                                                          : 'Entertainment',
+                                        ),
+                                        index,
+                                      ),
+                              ),
+                            );
                           },
                         ),
                       ),
